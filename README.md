@@ -26,7 +26,18 @@ results: [STRATEGY.md](STRATEGY.md).
 | **This bot** | **1,044,431,244,248** | **1.0652** | **1.95%** | **11** |
 
 The baseline loses ~21% of its capital to 440 fills' fees; this bot makes
-11 fills and keeps its drawdown under 2%.
+11 fills (ETH 1, SOL 3, RAY 7), 0 rejected decisions, and keeps its
+drawdown under 2%. The kit's local grader reproduces the run byte for
+byte on its second execution (determinism check passed).
+
+Robustness was checked beyond the practice window, not just on it: the
+strategy scores 979,229,151,894 on the window's first half and
+1,051,364,712,887 on its second half; on a trend-mirrored synthetic
+downtrend it preserves capital at 997,124,665,064 with its probe trade
+keeping it prize-eligible; on shuffled returns it scores 1,015,630,052,433.
+Parameters sit in the middle of a flat plateau (L 28–36, entry 1.0–1.2%,
+exit −0.5% all score 1.024–1.044T), not on a sharp fitted peak — see
+[STRATEGY.md](STRATEGY.md) for the full table.
 
 ## Run
 
